@@ -387,14 +387,8 @@ onBeforeUnmount(() => {
                       :src="scam.image"
                       :alt="scam.imageAlt || scam.title"
                     />
-                    <span class="featured-scam-card__image-label">{{
-                      scam.label
-                    }}</span>
                   </template>
                   <template v-else>
-                    <span class="featured-scam-card__label">{{
-                      scam.label
-                    }}</span>
                     <component
                       :is="resolveScamIcon(scam.icon)"
                       class="featured-scam-card__media-icon"
@@ -435,8 +429,10 @@ onBeforeUnmount(() => {
 
     <QrSection :video-url="videoUrl" />
 
-    <section id="fontes" class="container sources-section py-4 py-lg-5">
-      <div class="sources-card">
+    <section
+      id="fontes"
+      class="container sources-section sources-card py-4 py-lg-5"
+    >
         <p class="eyebrow">Fontes</p>
         <div class="section-headline">
           <h2 class="section-title">De onde vieram as informações</h2>
@@ -482,7 +478,6 @@ onBeforeUnmount(() => {
             </article>
           </div>
         </div>
-      </div>
     </section>
   </main>
 

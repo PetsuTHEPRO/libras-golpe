@@ -1,5 +1,5 @@
 <script setup>
-import { Languages, PlayCircle, QrCode, Smartphone } from "@lucide/vue";
+import { QrCode } from "@lucide/vue";
 
 defineProps({
   videoUrl: {
@@ -10,8 +10,7 @@ defineProps({
 </script>
 
 <template>
-  <section id="libras" class="container mt-4 mb-5">
-    <div class="glass-card p-4 p-lg-5 qr-shell">
+  <section id="libras" class="container mt-4 mb-5 qr-shell p-4 p-lg-5">
       <p class="eyebrow">Material acessível em Libras</p>
       <div class="row align-items-center g-4">
         <div class="col-lg-7">
@@ -28,12 +27,6 @@ defineProps({
             Libras.
           </p>
 
-          <div class="qr-feature-strip" aria-hidden="true">
-            <span><Languages aria-hidden="true" />Libras</span>
-            <span><Smartphone aria-hidden="true" />QR Code</span>
-            <span><PlayCircle aria-hidden="true" />vídeo</span>
-          </div>
-
           <a
             class="btn btn-accent btn-lg rounded-pill px-4"
             :href="videoUrl"
@@ -45,7 +38,7 @@ defineProps({
         </div>
 
         <div class="col-lg-5">
-          <figure class="content-card qr-card text-center mb-0 qr-visual">
+          <figure class="qr-card text-center mb-0 qr-visual">
             <img
               class="img-fluid mx-auto qr-visual__image"
               src="/assets/qrcode.png"
@@ -53,12 +46,8 @@ defineProps({
               loading="lazy"
               decoding="async"
             />
-            <figcaption class="small-note mt-3">
-              QR code em PNG para o acesso ao vídeo em Libras do grupo.
-            </figcaption>
           </figure>
         </div>
       </div>
-    </div>
   </section>
 </template>
